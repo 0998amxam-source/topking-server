@@ -1,0 +1,13 @@
+const COOKIE="tk_admin";
+function json(data,status=200,headers={}){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8",...headers}});}
+function b64url(bytes){let s="";for(const b of new Uint8Array(bytes))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+async function sign(value,secret){const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64url(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(value)));}
+async function validSession(req,env){const raw=req.headers.get("Cookie")||"";const token=raw.split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="))?.slice(COOKIE.length+1);if(!token||!env.SESSION_SECRET)return false;const [expiry,sig]=token.split(".");if(!expiry||!sig||Number(expiry)<Date.now())return false;return(await sign(expiry,env.SESSION_SECRET))===sig;}
+const cookie=(v,age)=>`${COOKIE}=${v}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${age}`;
+export default{async fetch(request,env){const url=new URL(request.url);if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(request);try{
+if(url.pathname==="/api/comments"&&request.method==="POST"){const b=await request.json(),name=String(b.name||"").trim().slice(0,40),message=String(b.message||"").trim().slice(0,1500);if(!name||!message)return json({error:"نام و متن نظر را وارد کن."},400);await env.DB.prepare("INSERT INTO comments(name,message,created_at) VALUES(?,?,?)").bind(name,message,new Date().toISOString().slice(0,19)).run();return json({ok:true});}
+if(url.pathname==="/api/admin/login"&&request.method==="POST"){const b=await request.json();if(!env.ADMIN_PASSWORD||!env.SESSION_SECRET)return json({error:"تنظیمات مدیر روی سرور کامل نشده است."},500);if(String(b.password||"")!==env.ADMIN_PASSWORD)return json({error:"رمز اشتباه است."},401);const exp=String(Date.now()+8*60*60*1000),sig=await sign(exp,env.SESSION_SECRET);return json({ok:true},200,{"Set-Cookie":cookie(exp+"."+sig,28800)});}
+if(url.pathname==="/api/admin/logout"&&request.method==="POST")return json({ok:true},200,{"Set-Cookie":cookie("",0)});
+if(url.pathname==="/api/admin/comments"&&request.method==="GET"){if(!await validSession(request,env))return json({error:"ابتدا با رمز مدیر وارد شو."},401);const r=await env.DB.prepare("SELECT id,name,message,created_at FROM comments ORDER BY id DESC LIMIT 300").all();return json({comments:r.results||[]});}
+return json({error:"مسیر پیدا نشد."},404);
+}catch(e){return json({error:"خطای سرور؛ تنظیمات پایگاه داده را بررسی کن."},500);}}};

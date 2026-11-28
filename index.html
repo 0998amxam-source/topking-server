@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-site-verification" content="IDU39QsAXEpvSqB3WaS7IJlY2F-Ow7IiL3VyDjblHZw">
+<meta name="description" content="وب‌سایت رسمی تاپ کینگ سرور">
+<title>تاپ کینگ سرور</title>
+<style>
+:root{--gold:#f5c542;--bg:#090b10;--panel:#141923;--muted:#aab2c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#263044 0,#090b10 48%);color:#f7f7f7;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{width:min(920px,92%);margin:auto}.top{padding:20px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;gap:10px}.brand{font-weight:900;color:var(--gold);font-size:22px}.tag{color:var(--muted);font-size:13px}
+.hero{text-align:center;padding:60px 0 40px}.crown{font-size:48px}.hero h1{font-size:clamp(32px,7vw,56px);margin:8px 0;color:var(--gold)}.hero p{color:var(--muted);max-width:620px;margin:0 auto 24px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font-weight:bold;text-decoration:none;cursor:pointer;font-size:15px;margin:5px}.primary{background:var(--gold);color:#151515}.secondary{background:#252e3c;color:white;border:1px solid #ffffff20}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 45px}.card,.formbox{background:linear-gradient(145deg,#171e2a,#10151e);border:1px solid #ffffff17;border-radius:18px;padding:22px}.card h2,.section-title{color:var(--gold)}.card p,.muted{color:var(--muted);font-size:14px}
+section{margin:30px 0 48px}.section-title{font-size:24px}input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #394354;background:#0c1119;color:white;font:inherit;margin:7px 0 14px}textarea{min-height:110px;resize:vertical}label{font-size:14px}.note{color:var(--muted);font-size:12px}.status{min-height:28px;color:var(--gold);font-size:14px}.hidden{display:none!important}.comment{padding:13px;border-bottom:1px solid #ffffff1c}.comment time{color:var(--muted);font-size:12px}footer{text-align:center;color:#7f8998;padding:25px;border-top:1px solid #ffffff18;font-size:12px}
+</style></head>
+<body>
+<header class="top wrap"><div class="brand">♛ تاپ کینگ سرور</div><div class="tag">دنیای بازی، رقابت و رفاقت</div></header>
+<main class="wrap">
+<div class="hero"><div class="crown">👑</div><h1>TOP KING SERVER</h1><p>به جمع تاپ کینگ خوش اومدی! برای ورود به سرور یا دنبال‌کردن کانال ما از دکمه‌های زیر استفاده کن.</p>
+<a class="btn primary" href="https://add.aternos.org/Topking2" target="_blank" rel="noopener">🎮 ورود به سرور تاپ کینگ</a>
+<a class="btn secondary" href="https://rubika.ir/Topkingeserver" target="_blank" rel="noopener">📣 ورود به کانال روبیکا</a>
+</div>
+<div class="cards">
+<article class="card"><h2>🎮 سرور ماینکرفت</h2><p>برای رفتن به صفحه اتصال سرور تاپ کینگ روی دکمه ورود بزن.</p></article>
+<article class="card"><h2>📣 کانال روبیکا</h2><p>خبرها و اطلاعیه‌های تاپ کینگ را در کانال دنبال کن.</p></article>
+<article class="card"><h2>💬 نظرات</h2><p>نظر یا پیشنهادت را خصوصی برای مدیریت بفرست.</p></article>
+</div>
+<section id="about"><h2 class="section-title">درباره ما</h2><div class="formbox"><p>به وب‌سایت تاپ کینگ سرور خوش آمدید! اینجا محل دورهمی بازیکنان و علاقه‌مندان به بازی است. برای ورود به سرور از دکمه ورود به سرور استفاده کنید و برای دریافت خبرها به کانال روبیکای ما بپیوندید.</p><p class="muted">این متن معرفی فعلی است و هر زمان خواستی می‌توانیم متن دلخواهت را جایگزین کنیم.</p></div></section>
+<section id="comments"><h2 class="section-title">ارسال نظر به مدیریت</h2><div class="formbox">
+<form id="commentForm"><label for="nickname">نام یا لقب شما</label><input id="nickname" maxlength="40" required placeholder="مثلاً Player123"><label for="message">نظر یا پیشنهاد شما</label><textarea id="message" maxlength="1500" required placeholder="پیامت رو اینجا بنویس..."></textarea><button class="btn primary" type="submit">ارسال نظر</button><div id="commentStatus" class="status" aria-live="polite"></div></form>
+<p class="note">نظرها در سایت عمومی نمایش داده نمی‌شوند؛ فقط مدیر پس از ورود می‌تواند آن‌ها را ببیند.</p></div></section>
+<section id="admin"><h2 class="section-title">ورود مدیر</h2><div class="formbox">
+<form id="loginForm"><label for="password">رمز مدیریت</label><input id="password" type="password" autocomplete="current-password" required placeholder="رمز مدیر"><button class="btn secondary" type="submit">ورود به پنل مدیریت</button><div id="loginStatus" class="status" aria-live="polite"></div></form>
+<div id="adminPanel" class="hidden"><h3>نظرات دریافتی</h3><button id="refreshBtn" class="btn secondary" type="button">به‌روزرسانی نظرات</button><button id="logoutBtn" class="btn secondary" type="button">خروج</button><div id="commentsList"></div></div>
+</div></section></main><footer>© تاپ کینگ سرور</footer>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,options={}){const r=await fetch('/api'+path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({error:'پاسخ سرور قابل خواندن نیست'}));if(!r.ok)throw new Error(d.error||'خطایی رخ داد');return d;}
+$('commentForm').addEventListener('submit',async e=>{e.preventDefault();$('commentStatus').textContent='در حال ارسال...';try{await api('/comments',{method:'POST',body:JSON.stringify({name:$('nickname').value.trim(),message:$('message').value.trim()})});$('commentStatus').textContent='نظرت با موفقیت برای مدیر ارسال شد.';$('commentForm').reset();}catch(err){$('commentStatus').textContent=err.message;}});
+async function loadComments(){try{const d=await api('/admin/comments');$('commentsList').innerHTML='';if(!d.comments.length){$('commentsList').textContent='هنوز نظری ثبت نشده است.';return;}d.comments.forEach(c=>{const div=document.createElement('div');div.className='comment';const n=document.createElement('strong');n.textContent=c.name;const m=document.createElement('p');m.textContent=c.message;const t=document.createElement('time');t.textContent=new Date(c.created_at+'Z').toLocaleString('fa-IR');div.append(n,m,t);$('commentsList').append(div);});}catch(err){$('loginStatus').textContent=err.message;}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginStatus').textContent='در حال بررسی رمز...';try{await api('/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('loginStatus').textContent='ورود موفق بود.';$('adminPanel').classList.remove('hidden');$('loginForm').classList.add('hidden');await loadComments();}catch(err){$('loginStatus').textContent=err.message;}});
+$('refreshBtn').addEventListener('click',loadComments);$('logoutBtn').addEventListener('click',async()=>{try{await api('/admin/logout',{method:'POST',body:'{}'});}catch(e){}$('adminPanel').classList.add('hidden');$('loginForm').classList.remove('hidden');$('password').value='';$('loginStatus').textContent='از پنل خارج شدی.';});
+</script></body></html>
